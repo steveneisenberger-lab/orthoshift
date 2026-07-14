@@ -14,6 +14,12 @@
 4. In the left sidebar click **"SQL Editor"** → **"New query"**
 5. Paste the entire contents of `supabase-schema.sql` and click **Run**
    - This creates all your tables, policies, and seeds the office/doctor data
+6. Open another **"New query"**, paste the entire contents of
+   `supabase-schema-billing.sql`, and click **Run**
+   - This adds the Medicaid billing tables (procedure codes, claims, claim
+     lines, payments) and seeds the 10 CDT codes your practice uses.
+   - Run this **after** the main schema — it reuses the `profiles` table for
+     admin-only access control.
 
 ### Create your demo users
 6. In Supabase sidebar go to **Authentication → Users → "Add user"**
@@ -133,6 +139,12 @@ Or you can build an "Add staff" form in the admin panel — I can help with that
 - ✅ Assistant reliability board with live points/streaks
 - ✅ Assistant portal shows real shifts, can submit swap requests
 - ✅ Point history from database
+- ✅ **Medicaid Billing & Claims** (admin only):
+  - Dashboard: total billed, collected, outstanding, denial rate, billed-by-code
+  - Create claims with CDT procedure line items (D0330–D8680 pre-seeded)
+  - Track status: draft → submitted → paid / partial / denied / appealed
+  - Record Medicaid payments/remittances against each claim (EFT/check/EOB)
+  - Editable CDT fee schedule so line items prefill your billed amounts
 
 ## What to build next
 - Email notifications when swaps are approved/denied

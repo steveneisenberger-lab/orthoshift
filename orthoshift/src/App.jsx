@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { supabase } from './supabaseClient'
+import Billing from './Billing.jsx'
 
 // ─── COLORS ──────────────────────────────────────────────────────────────────
 const C = {
@@ -1037,8 +1038,9 @@ export default function App() {
     { id:'calendar',   icon:'🗓',  label:'Calendar'   },
     { id:'doctors',    icon:'🩺', label:'Doctors'    },
     { id:'assistants', icon:'👥', label:'Assistants' },
+    { id:'billing',    icon:'💵', label:'Billing'    },
   ]
-  const titles = { coverage:'Coverage Overview', calendar:'Calendar Manager', doctors:'Doctor Management', assistants:'Assistant Management' }
+  const titles = { coverage:'Coverage Overview', calendar:'Calendar Manager', doctors:'Doctor Management', assistants:'Assistant Management', billing:'Medicaid Billing & Claims' }
   const pageTitle = isAdmin ? (titles[page] || 'Dashboard') : 'My Schedule'
   const staffStyle = isAdmin ? {} : { background: 'linear-gradient(135deg,' + C.amber + ',#C4810A)' }
   const ini = profile.initials || initials(profile.name)
@@ -1097,6 +1099,7 @@ export default function App() {
             {isAdmin && page === 'calendar'   && <CalendarManager offices={offices} />}
             {isAdmin && page === 'doctors'    && <Doctors    offices={offices} />}
             {isAdmin && page === 'assistants' && <Assistants />}
+            {isAdmin && page === 'billing'    && <Billing offices={offices} profile={profile} />}
             {!isAdmin && <Portal profile={profile} offices={offices} />}
           </main>
 
